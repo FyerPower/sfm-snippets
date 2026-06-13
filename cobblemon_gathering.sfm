@@ -1,0 +1,80 @@
+NAME "Pokemon Pickup Looter"
+
+EVERY 200 TICKS DO
+    -- TRs / TMs
+    INPUT simpletms:* FROM pickup_chest
+    OUTPUT TO tm_machine
+    OUTPUT TO tm_overflow1
+    OUTPUT TO tm_overflow2
+    OUTPUT TO tm_overflow3
+    OUTPUT TO tm_overflow4
+
+    FORGET
+
+    -- Storage
+    INPUT FROM pickup_chest
+    OUTPUT TO storage
+END
+
+-- Candy
+every 20 ticks do
+    -- xs to s
+    input from candy_xs
+    if campfire_xs slots 1 has < 3 then
+        output 1 retain 100 to campfire_xs slots 1
+    end
+    if campfire_xs slots 2 has < 3 then
+        output 1 retain 100 to campfire_xs slots 2
+    end
+    if campfire_xs slots 3 has < 3 then
+        output 1 retain 100 to campfire_xs slots 3
+    end
+    if campfire_xs slots 4 has < 3 then
+        output 1 retain 100 to campfire_xs slots 4
+    end
+    if campfire_xs slots 5 has < 3 then
+        output 1 retain 100 to campfire_xs slots 5
+    end
+    if campfire_xs slots 6 has < 3 then
+        output 1 retain 100 to campfire_xs slots 6
+    end
+    forget
+
+    -- s to m
+    input from candy_s
+    if campfire_s slots 1 has < 3 then
+        output 1 retain 100 to campfire_s slots 1
+    end
+    if campfire_s slots 2 has < 3 then
+        output 1 retain 100 to campfire_s slots 2
+    end
+    if campfire_s slots 3 has < 3 then
+        output 1 retain 100 to campfire_s slots 3
+    end
+    forget
+
+    -- m to l
+    input from candy_m
+    if campfire_m slots 1 has < 3 then
+        output 1 retain 100 to campfire_m slots 1
+    end
+    if campfire_m slots 2 has < 3 then
+        output 1 retain 100 to campfire_m slots 2
+    end
+    if campfire_m slots 3 has < 3 then
+        output 1 retain 100 to campfire_m slots 3
+    end
+    forget
+
+    -- l to xl
+    input from candy_l
+    if campfire_l slots 1 has < 3 then
+        output 1 retain 100 to campfire_l slots 1
+    end
+    if campfire_l slots 2 has < 3 then
+        output 1 retain 100 to campfire_l slots 2
+    end
+    if campfire_l slots 3 has < 3 then
+        output 1 retain 100 to campfire_l slots 3
+    end
+end

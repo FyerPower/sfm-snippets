@@ -1,0 +1,29 @@
+name "Latex Processing"
+
+every 10 ticks do
+    -- Power the Machines
+    input forge_energy:: from Power
+    output forge_energy:: to Extractor, Placer, LatexProcessor, Smelter
+end
+
+every 20 ticks do
+    -- Move [Water] to Processor
+    input fluid::water from Sink
+    output fluid::water to LatexProcessor
+    forget
+
+    -- Move [Latex] to Processor and Overflow Storage
+    input fluid::latex from Extractor
+    -- output fluid::latex to LatexProcessor, LatexStorage
+    output fluid::latex to LatexStorage, LatexProcessor
+    forget
+
+    -- Move [DryRubber] from Latex Processor -> Smelter
+    input dryrubber from LatexProcessor bottom side
+    output dryrubber to Smelter
+    forget
+
+    -- Move [Plastic] from Smelter -> LatexStorage
+    input plastic from Smelter
+    output plastic to PlasticStorage
+end

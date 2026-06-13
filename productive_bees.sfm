@@ -1,0 +1,30 @@
+name "Productive Bees"
+
+every 30 seconds do
+    -- Fill Beehives with Glass Bottles
+    input glass_bottle from Storage
+    output to Beehive
+end
+
+every 60 ticks do
+    -- Power the Machines
+    input forge_energy:: from Power
+    output forge_energy:: to Centrifuge
+    forget
+
+
+    -- Move items from Beehives to Applicable Destinations
+    input from Beehive
+    output productivebees:configurable_honeycomb to Centrifuge
+    output to Storage
+    forget
+
+    -- Move honey and items from Centrifuges to Storage
+    input fluid::honey, item:: from Centrifuge
+    output fluid::honey, item:: to Storage
+end
+
+every 60 plus 10 ticks do
+    input productivebees:configurable_honeycomb from Overflow
+    output productivebees:configurable_honeycomb to Centrifuge
+end

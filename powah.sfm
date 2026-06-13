@@ -1,0 +1,70 @@
+name "Powah PowerGen"
+
+every 200 ticks do
+    input fluid::water from WaterTank
+    output fluid::water to ThermoGen
+end
+
+every 20 ticks do
+    input powah:steel_energized, powah:crystal_*, powah:ender_core from Orb
+    output to Storage
+
+    forget
+
+    -- Iron & Gold -> Energized Steel
+    if some Orb has lt 1 * and
+       some Storage has gt 0 iron_ingot and
+       some Storage has gt 0 gold_ingot then
+        input 1 iron_ingot from Storage
+        input 1 gold_ingot from Storage
+        output to Orb
+    end
+    forget
+
+    -- BlazeRod -> Blazing
+    if some Orb has lt 1 * and
+       some Storage has gt 0 blaze_rod then
+        input 1 blaze_rod from Storage
+        output to Orb
+    end
+    forget
+
+    -- Diamond -> Niotic
+    if some Orb has lt 1 * and
+       some Storage has gt 0 diamond then
+        input 1 diamond from Storage
+        output to Orb
+    end
+    forget
+
+    -- Emerald -> Spirit
+    if some Orb has lt 1 * and
+       some Storage has gt 0 emerald then
+        input 1 emerald from Storage
+        output to Orb
+    end
+    forget
+
+    -- Blazing Block, NetherStar, 2 Redstone -> Nitro
+    if some Orb has lt 1 *
+       and some Storage has gt 0 nether_star
+       and some Storage has gt 0 blazing_crystal_block
+       and some Storage has gt 1 redstone_block then
+        input 1 nether_star from Storage
+        input 1 blazing_crystal_block from Storage
+        input 2 redstone_block from Storage
+        output to Orb
+    end
+    forget
+
+    -- ender_eye, capacitor_basic_tiny, dieletric_casing -> Ender Core
+    if some Orb has lt 1 *
+       and some Storage has gt 0 ender_eye
+       and some Storage has gt 0 powah:capacitor_basic_tiny
+       and some Storage has gt 0 powah:dielectric_casing then
+        input 1 ender_eye from Storage
+        input 1 powah:capacitor_basic_tiny from Storage
+        input 1 powah:dielectric_casing from Storage
+        output to Orb
+    end
+end

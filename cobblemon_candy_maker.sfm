@@ -1,0 +1,12 @@
+name "Cobblemon Candy Maker"
+
+-- Candy
+every 20 ticks do
+    input from Storage
+    output sculk to Campfire slots 1
+    output honey_comb to Campfire slots 2
+    forget
+
+    input exp_candy_xs from Campfire
+    output to Storage
+end

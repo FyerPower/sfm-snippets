@@ -1,0 +1,114 @@
+name "Mek HDPE"
+
+-- Power the Machines
+every 2 ticks do
+    input forge_energy:: from Power bottom side
+    output forge_energy:: to NeedsPower bottom side
+end
+
+-- Move Items from Hydroponics to Crafter
+every 20 plus 1 ticks do
+    input from Hydroponics bottom side
+    output poisonous_potato, verdant_sprig to Trash
+    output potato to Item_Potato
+end
+
+-- Potato -> Biomass
+-- Crusher
+--   🔧 Item Input Top
+--   🔧 Item Output Bottom
+every 20 plus 3 ticks do
+    input potato from Item_Potato
+    output potato to Machine_BioFuel top side
+    forget
+    input bio_fuel from Machine_BioFuel bottom side
+    output bio_fuel to Item_BioFuel
+end
+
+-- Water -> Hydrogen / Oxygen
+-- Electrolytic Separater 
+--   🔧 Fluid Input Top
+--   🔧 Chem Output (1) Top
+--   🔧 Chem Output (2) Bottom
+every 20 plus 5 ticks do
+    input fluid::water from Fluid_Water
+    output fluid::water to Machine_HydroOxy top side
+    forget
+    input chemical::oxygen from Machine_HydroOxy bottom side
+    output chemical::oxygen to Chem_Oxygen top side
+    forget
+    input chemical::hydrogen from Machine_HydroOxy top side
+    output chemical::hydrogen to Chem_Hydrogen top side
+end
+
+-- Water + Hydrogen + BioFuel -> Ethene + Substrate
+-- Pressurized Reaction Chamber
+--   🔧 Item Input Top
+--   🔧 Item Output Bottom
+--   🔧 Fluid Input Top
+--   🔧 Chem Input Top
+--   🔧 Chem Output Bottom
+every 20 plus 7 ticks do
+    -- Inputs
+    input bio_fuel from Item_BioFuel
+    output bio_fuel to Machine_Substrate top side
+    forget
+    input fluid::water from Fluid_Water
+    output fluid::water to Machine_Substrate top side
+    forget
+    input chemical::hydrogen from Chem_Hydrogen bottom side
+    output chemical::hydrogen to Machine_Substrate top side
+    forget
+    -- Outputs
+    input substrate from Machine_Substrate bottom side
+    output substrate to Item_Substrate
+    forget
+    input chemical::ethene from Machine_Substrate bottom side
+    output chemical::ethene to Chem_Ethene top side
+end
+
+-- Ethene -> Liquid Ethene
+-- Rotary Condensator
+--   🔧 Chemical Input Top
+--   🔧 Fluid Output Bottom
+every 20 plus 9 ticks do
+    input chemical::ethene from Chem_Ethene bottom side
+    output chemical::ethene to Machine_LiqEthene top side
+    forget
+    input fluid::ethene from Machine_LiqEthene bottom side
+    output fluid::ethene to Fluid_Ethene top side
+end
+
+-- Substrate + LiquidEthene + Oxygen -> HDPE Pellets
+-- Pressurized Reaction Chamber
+--   🔧 Item Input Top
+--   🔧 Item Output Bottom
+--   🔧 Fluid Input Top
+--   🔧 Chem Input Top
+every 20 plus 11 ticks do
+    -- Inputs
+    input substrate from Item_Substrate
+    output substrate to Machine_HDPEPellets top side
+    forget
+    input fluid::ethene from Fluid_Ethene bottom side
+    output fluid::ethene to Machine_HDPEPellets top side
+    forget
+    input chemical::oxygen from Chem_Oxygen bottom side
+    output chemical::oxygen to Machine_HDPEPellets top side
+    forget
+    -- Outputs
+    input hdpe_pellet from Machine_HDPEPellets bottom side
+    output hdpe_pellet to Item_HDPEPellets
+end
+
+-- HDPE Pellets -> HDPE Sheets
+-- Enrichment Chamber
+--   🔧 Item Input Top
+--   🔧 Item Output Bottom
+every 20 plus 13 ticks do
+    input hdpe_pellet from Item_HDPEPellets
+    output hdpe_pellet to Machine_HDPESheets top side
+    forget
+    input hdpe_sheet from Machine_HDPESheets bottom side
+    output hdpe_sheet to Item_HDPESheets
+end

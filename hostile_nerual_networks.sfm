@@ -1,0 +1,25 @@
+name "Hostile Neural Networks"
+
+every 1 ticks do
+    input forge_energy:: from Power
+    output forge_energy:: to Simulation
+    output forge_energy:: to Loot
+end
+
+every 20 ticks do
+    input from Predictions
+    output to Simulation
+
+   forget
+
+   input from Simulation
+   output hostilenetworks:prediction to Loot
+   output hostilenetworks:*_prediction to Storage
+   output hostilenetworks:*_prediction to Overflow
+
+   forget
+
+   input from Loot
+   output to Storage
+   output to Overflow
+end

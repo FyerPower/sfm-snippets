@@ -1,0 +1,31 @@
+name "Mob Farm"
+
+every 20 ticks do
+    -- Move all output items from Salvager to Storage / Loot
+    input from Salvager
+    output to Loot
+    forget
+
+    input from Smelter
+    output to Loot
+    forget
+
+    -- Input all items from Loot and send it to Storage, Salvager, Trash
+    input from Loot
+    output apotheosis:gem to Gems
+    output to Salvager
+    output with tag #c:raw_materials to Smelter
+    output mekanismtools:* to Trash
+    output supplementaries:quiver to Trash
+    output reliquary:mob_charm_fragment to Trash
+    output minecraft:potion to Trash
+    output minecraft:crossbow to Trash
+    output minecraft:bow to Trash
+    output minecraft:tipped_arrow to Trash
+    output with tag #aether:accessories_gloves to Trash
+    forget
+
+    -- Move Pink Slime to Fluid Storage
+    input fluid::pink_slime from Slaughter
+    output fluid::pink_slime to Storage
+end

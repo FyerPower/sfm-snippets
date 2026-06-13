@@ -1,0 +1,125 @@
+name "Mek Reactor"
+
+-- Power the Machines
+every 5 ticks do
+    input forge_energy:: from Power bottom side
+    output forge_energy:: to Simulation, Crafter, Machine_SulfurDioxide,
+Machine_HydroOxy, Machine_WaterVapor, Machine_SulfurTrioxide,
+Machine_SulfuricAcid, Machine_HydrofluoricAcid, Machine_YellowCake,
+Machine_UraniumOxide, Machine_UraniumHex, Machine_Fuel bottom side
+end
+
+-- Craft Materials
+every 20 plus 1 ticks do
+    -- Move Items from Hydroponics to Crafter
+    input from Simulation bottom side
+    output mysticalagriculture:fertilized_essence to Trash
+    output mysticalagriculture:*_essence to Crafter
+    forget
+
+    -- Move Crafted Materials to Storage
+    input from Crafter
+    output to Item_Uranium
+    output to Item_Sulfur
+    output to Item_Fluorite
+end
+
+-- Water -> Hydrogen / Oxygen
+every 20 plus 2 ticks do
+    input fluid::water from Water
+    output fluid::water to Machine_HydroOxy top side
+    forget
+    input chemical::oxygen from Machine_HydroOxy east side
+    output chemical::oxygen to Chem_Oxygen top side
+end
+
+-- Water -> Water Vapor
+every 20 plus 3 ticks do
+    input fluid::water from Water
+    output fluid::water to Machine_WaterVapor top side
+    forget
+    input chemical::water_vapor from Machine_WaterVapor bottom side
+    output chemical::water_vapor to Chem_WaterVapor top side
+    forget
+end
+
+-- Process: Sulfur -> Sulfur Dioxide
+every 20 plus 4 ticks do
+    input sulfur from Item_Sulfur
+    output sulfur to Machine_SulfurDioxide top side
+    forget
+    input chemical::sulfur_dioxide from Machine_SulfurDioxide bottom side
+    output chemical::sulfur_dioxide to Chem_SulfurDioxide top side
+end
+
+-- Process: Sulfur Dioxide + Oxygen -> Sulfur Trioxide
+every 20 plus 6 ticks do
+    input chemical::sulfur_dioxide from Chem_SulfurDioxide bottom side
+    output chemical::sulfur_dioxide to Machine_SulfurTrioxide south side
+    forget
+    input chemical::oxygen from Chem_Oxygen bottom side
+    output chemical::oxygen to Machine_SulfurTrioxide north side
+    forget
+    input chemical::sulfur_trioxide from Machine_SulfurTrioxide bottom side
+    output chemical::sulfur_trioxide to Chem_SulfurTrioxide top side
+end
+
+-- Process: Sulfur Trioxide + Water Vapor -> Sulfuric Acid
+every 20 plus 7 ticks do
+    input chemical::sulfur_trioxide from Chem_SulfurTrioxide bottom side
+    output chemical::sulfur_trioxide to Machine_SulfuricAcid south side
+    forget
+    input chemical::water_vapor from Chem_WaterVapor bottom side
+    output chemical::water_vapor to Machine_SulfuricAcid north side
+    forget
+    input chemical::sulfuric_acid from Machine_SulfuricAcid bottom side
+    output chemical::sulfuric_acid to Chem_SulfuricAcid top side
+end
+
+-- Process: Sulfuric Acid + Fluorite -> Hydrofluoric Acid
+every 20 plus 8 ticks do
+    input chemical::sulfuric_acid from Chem_SulfuricAcid bottom side
+    output chemical::sulfuric_acid to Machine_HydrofluoricAcid top side
+    forget
+    input fluorite from Item_Fluorite
+    output fluorite to Machine_HydrofluoricAcid top side
+    forget
+    input chemical::hydrofluoric_acid from Machine_HydrofluoricAcid bottom side
+    output chemical::hydrofluoric_acid to Chem_HydrofluoricAcid top side
+end
+
+-- Process: Uranium -> Yellow Cake Uranium
+every 20 plus 9 ticks do
+    input uranium_ingot from Item_Uranium
+    output uranium_ingot to Machine_YellowCake top side
+    forget
+    input yellow_cake_uranium from Machine_YellowCake bottom side
+    output yellow_cake_uranium to Item_YellowCake
+end
+
+-- Process: Yellow Cake Uranium -> Uranium Oxide
+every 20 plus 11 ticks do
+    input yellow_cake_uranium from Item_YellowCake
+    output yellow_cake_uranium to Machine_UraniumOxide top side
+    forget
+    input chemical::uranium_oxide from Machine_UraniumOxide bottom side
+    output chemical::uranium_oxide to Chem_UraniumOxide top side
+end
+
+-- Process: Hydrofluoric Acid + Uranium Oxide -> Uranium Hexafluoride
+every 20 plus 12 ticks do
+    input chemical::hydrofluoric_acid from Chem_HydrofluoricAcid bottom side
+    output chemical::hydrofluoric_acid to Machine_UraniumHex south side
+    forget
+    input chemical::uranium_oxide from Chem_UraniumOxide bottom side
+    output chemical::uranium_oxide to Machine_UraniumHex north side
+    forget
+    input chemical::uranium_hexafluoride from Machine_UraniumHex bottom side
+    output chemical::uranium_hexafluoride to Chem_UraniumHex top side
+end
+
+-- Process: Hexafluoric Acid -> Fissile Fuel
+every 20 plus 13 ticks do
+    input chemical::uranium_hexafluoride from Chem_UraniumHex bottom side
+    output chemical::uranium_hexafluoride to Machine_Fuel bottom side
+end
